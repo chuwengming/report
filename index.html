@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SP_ETH_Railway 智慧插座乙太網路物聯網系統 — 專題報告簡報" />
+  <title>SP_ETH_Railway | 專題報告</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <button type="button" class="menu-toggle" id="menu-toggle" aria-label="開啟導航選單" aria-expanded="false" aria-controls="sidebar">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="章節導航">
+    <div class="sidebar-header">
+      <img src="assets/logo.svg" alt="" width="40" height="40" />
+      <div>
+        <h1>SP_ETH_Railway</h1>
+        <span>專題報告簡報</span>
+      </div>
+    </div>
+    <nav>
+      <ul class="nav-list">
+        <li><a href="#hero" class="active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+          首頁
+        </a></li>
+        <li><a href="#overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          專題概述
+        </a></li>
+        <li><a href="#architecture">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          系統架構
+        </a></li>
+        <li><a href="#hardware">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          硬體與韌體
+        </a></li>
+        <li><a href="#cloud">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>
+          雲端平台
+        </a></li>
+        <li><a href="#mqtt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M9 9h6v6H9z"/></svg>
+          MQTT 設計
+        </a></li>
+        <li><a href="#analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16l4-8 4 5 5-9"/></svg>
+          數據趨勢
+        </a></li>
+        <li><a href="#roadmap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          里程碑
+        </a></li>
+        <li><a href="#conclusion">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+          結論展望
+        </a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">ui-ux-pro-max · Dark OLED</div>
+  </aside>
+
+  <main class="main">
+    <p id="load-error" class="section-desc" hidden role="alert">
+      無法載入資料檔。請使用本機 HTTP 伺服器開啟（見 README.md），勿以 file:// 直接開啟。
+    </p>
+
+    <section id="hero" class="section hero">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        專題報告 Presentation
+      </div>
+      <h2 id="hero-title">SP_ETH_Railway</h2>
+      <p class="lead" id="hero-subtitle">智慧插座乙太網路物聯網系統</p>
+      <p class="section-desc" id="hero-tagline">ESP32-C3 · W5500 · MQTT · Next.js 雲端控制平台</p>
+      <div class="hero-stats" id="hero-stats"></div>
+    </section>
+
+    <section id="overview" class="section">
+      <p class="section-label">01 · Overview</p>
+      <h2 class="section-title">專題概述</h2>
+      <p class="section-desc" id="overview-summary">載入中…</p>
+      <div class="card-grid">
+        <article class="card">
+          <h3>專題目標</h3>
+          <ul id="goals-list"></ul>
+        </article>
+        <article class="card">
+          <h3>核心價值</h3>
+          <p>以<strong>有線乙太網</strong>取代不穩定 Wi-Fi，搭配 <strong>MQTT + WebSocket</strong> 雙通道即時通訊，適用機房、工廠與需要穩定連線的 IoT 場景。</p>
+        </article>
+        <article class="card">
+          <h3>專案模組</h3>
+          <ul>
+            <li><code>smartPlug_ETH_Next_C3</code> — ESP32 韌體</li>
+            <li><code>smartplug_pack</code> — Next.js 雲端面板</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <p class="section-label">02 · Architecture</p>
+      <h2 class="section-title">系統架構</h2>
+      <p class="section-desc">三層架構：邊緣裝置感測與控制、MQTT Broker 訊息中繼、雲端 Web 操作與註冊服務。</p>
+      <div class="arch-flow" role="img" aria-label="系統架構流程圖">
+        <div class="arch-node"><strong>ESP32-C3</strong><span>6 路繼電器 · NTC 溫度</span></div>
+        <span class="arch-arrow" aria-hidden="true">→</span>
+        <div class="arch-node"><strong>W5500</strong><span>SPI 乙太網路</span></div>
+        <span class="arch-arrow" aria-hidden="true">→</span>
+        <div class="arch-node"><strong>MQTT Broker</strong><span>即時 Pub/Sub</span></div>
+        <span class="arch-arrow" aria-hidden="true">→</span>
+        <div class="arch-node"><strong>Next.js Server</strong><span>WS + REST API</span></div>
+        <span class="arch-arrow" aria-hidden="true">→</span>
+        <div class="arch-node"><strong>Web / 手機</strong><span>操作面板</span></div>
+      </div>
+    </section>
+
+    <section id="hardware" class="section">
+      <p class="section-label">03 · Hardware & Firmware</p>
+      <h2 class="section-title">硬體與韌體</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>微控制器</h3>
+          <p id="hw-mcu">ESP32-C3 (RISC-V)</p>
+        </article>
+        <article class="card">
+          <h3>網路模組</h3>
+          <p id="hw-eth">W5500 SPI 乙太網</p>
+        </article>
+        <article class="card">
+          <h3>繼電器</h3>
+          <p id="hw-relays">6 路</p>
+        </article>
+        <article class="card">
+          <h3>韌體功能</h3>
+          <ul>
+            <li>AsyncWebServer + WebSocket 即時推送</li>
+            <li>mDNS：<code>smartplug.local</code></li>
+            <li>SPIFFS 每週溫度記錄（30 分鐘/筆）</li>
+            <li>GPIO 9 長按 3 秒出廠重置</li>
+            <li>PlugID 中央註冊 API 整合</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="cloud" class="section">
+      <p class="section-label">04 · Cloud Platform</p>
+      <h2 class="section-title">雲端操作平台</h2>
+      <p class="section-desc"><code>smartplug_pack</code> 以 Next.js App Router 建構，透過自訂 <code>server.js</code> 整合 WebSocket 與 MQTT，實現登入、繼電器控制與溫度監看。</p>
+      <div class="card-grid">
+        <article class="card">
+          <h3>操作面板</h3>
+          <ul>
+            <li>6 路繼電器開關 / 點動（1 秒脈衝）</li>
+            <li>自訂繼電器名稱</li>
+            <li>溫度每 2 秒更新</li>
+            <li>WebSocket 自動重連</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>後端服務</h3>
+          <ul>
+            <li>PostgreSQL PlugID 註冊</li>
+            <li>溫度記錄與 NTP 時間同步</li>
+            <li>設備在線狀態追蹤</li>
+            <li>Railway 雲端部署支援</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>技術棧</h3>
+          <ul>
+            <li>Next.js · React · TypeScript</li>
+            <li>MQTT.js · ws</li>
+            <li>Node.js HTTP Server</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="mqtt" class="section">
+      <p class="section-label">05 · MQTT</p>
+      <h2 class="section-title">MQTT 通訊設計</h2>
+      <p class="section-desc">主題命名採 <code>smartplug/{plugId}/...</code>，每裝置以 PlugID 隔離，支援雙向狀態同步。</p>
+      <div class="data-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">主題</th>
+              <th scope="col">方向</th>
+              <th scope="col">訊息格式</th>
+            </tr>
+          </thead>
+          <tbody id="mqtt-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="analytics" class="section">
+      <p class="section-label">06 · Analytics</p>
+      <h2 class="section-title">數據監控與趨勢</h2>
+      <p class="section-desc">以下為示範數據（<code>data/metrics-sample.json</code>），實際部署可串接溫度記錄 API 與 MQTT 流量統計。</p>
+      <div class="charts-grid">
+        <article class="chart-card">
+          <h3>溫度趨勢</h3>
+          <p>24 小時室內 / 機櫃溫度（Line Chart）</p>
+          <div class="chart-container"><canvas id="chart-temperature" aria-label="溫度趨勢圖"></canvas></div>
+        </article>
+        <article class="chart-card">
+          <h3>繼電器使用頻率</h3>
+          <p>各通道每日切換次數</p>
+          <div class="chart-container"><canvas id="chart-relay" aria-label="繼電器使用圖"></canvas></div>
+        </article>
+        <article class="chart-card">
+          <h3>MQTT 流量</h3>
+          <p>Publish / Subscribe 週趨勢</p>
+          <div class="chart-container"><canvas id="chart-mqtt" aria-label="MQTT 流量圖"></canvas></div>
+        </article>
+        <article class="chart-card">
+          <h3>系統健康度</h3>
+          <p>可用率與 WebSocket 重連次數</p>
+          <div class="chart-container"><canvas id="chart-health" aria-label="系統健康度圖"></canvas></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section">
+      <p class="section-label">07 · Roadmap</p>
+      <h2 class="section-title">開發里程碑</h2>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section id="conclusion" class="section">
+      <p class="section-label">08 · Conclusion</p>
+      <h2 class="section-title">結論與展望</h2>
+      <p class="section-desc">本專題完成智慧插座從硬體感測、有線聯網到雲端控制的端到端實作，具備工業級連線穩定性與可擴充的 MQTT 架構。</p>
+      <article class="card" style="max-width: 640px;">
+        <h3>後續規劃</h3>
+        <ul id="future-list"></ul>
+      </article>
+    </section>
+
+    <footer class="page-footer">
+      <p id="footer-project">SP_ETH_Railway · 專題報告</p>
+      <p>設計依據 ui-ux-pro-max · Dark OLED · Poppins + Open Sans · Chart.js</p>
+    </footer>
+  </main>
+</body>
+</html>

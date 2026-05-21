@@ -1,0 +1,70 @@
+{
+  "project": {
+    "title": "SP_ETH_Railway",
+    "subtitle": "智慧插座乙太網路物聯網系統",
+    "tagline": "ESP32-C3 · W5500 · MQTT · Next.js 雲端控制平台",
+    "version": "1.0",
+    "date": "2026-05"
+  },
+  "overview": {
+    "summary": "本專題開發一套以有線乙太網為核心的智慧插座控制系統，結合 ESP32-C3 韌體、MQTT 即時通訊與 Next.js 雲端操作面板，實現 6 路繼電器遠端控制、溫度監測與設備註冊管理。",
+    "goals": [
+      "建立穩定的有線網路連線，降低 Wi-Fi 不穩定風險",
+      "透過 MQTT 實現裝置與雲端雙向即時通訊",
+      "提供 Web / 行動裝置友善的操作介面",
+      "支援溫度記錄、電壓偵測與多裝置 PlugID 管理"
+    ],
+    "highlights": [
+      { "label": "繼電器通道", "value": "6" },
+      { "label": "感測更新", "value": "2s" },
+      { "label": "溫度記錄", "value": "30min" },
+      { "label": "通訊協定", "value": "MQTT + WS" }
+    ]
+  },
+  "hardware": {
+    "mcu": "ESP32-C3 (RISC-V)",
+    "ethernet": "W5500 SPI 乙太網路控制器",
+    "relays": 6,
+    "pins": [3, 19, 18, 0, 5, 4],
+    "sensors": ["10K 熱敏電阻 (NTC)", "110V/220V 電壓選擇"],
+    "storage": "SPIFFS + NVS Preferences"
+  },
+  "software": {
+    "firmware": {
+      "framework": "Arduino / PlatformIO",
+      "libraries": ["AsyncWebServer_ESP32_SC_W5500", "ArduinoJson", "PubSubClient", "AsyncTCP"],
+      "features": ["mDNS (smartplug.local)", "WebSocket 即時推送", "出廠重置 (GPIO 9)", "SPIFFS 週溫度記錄"]
+    },
+    "cloud": {
+      "stack": "Next.js + Node.js (server.js)",
+      "realtime": "WebSocket + MQTT.js",
+      "database": "PostgreSQL (PlugID 註冊)",
+      "deploy": "Railway / 自架伺服器"
+    }
+  },
+  "mqtt": {
+    "pattern": "smartplug/{plugId}/...",
+    "topics": [
+      { "topic": "temperature", "direction": "publish", "format": "{\"temperature\": 25.5}" },
+      { "topic": "voltage", "direction": "publish", "format": "110 | 220" },
+      { "topic": "relay/state", "direction": "bidirectional", "format": "{\"id\": 0, \"state\": true}" },
+      { "topic": "relay/control", "direction": "subscribe", "format": "{\"id\": 0, \"state\": true}" },
+      { "topic": "relay/name", "direction": "bidirectional", "format": "{\"id\": 0, \"name\": \"客廳燈\"}" },
+      { "topic": "sensor/data", "direction": "bidirectional", "format": "完整感測器 JSON" }
+    ]
+  },
+  "milestones": [
+    { "phase": "需求分析", "period": "2025 Q3", "status": "done" },
+    { "phase": "硬體原型", "period": "2025 Q4", "status": "done" },
+    { "phase": "韌體開發", "period": "2026 Q1", "status": "done" },
+    { "phase": "雲端平台", "period": "2026 Q1", "status": "done" },
+    { "phase": "整合測試", "period": "2026 Q2", "status": "active" },
+    { "phase": "部署上線", "period": "2026 Q2", "status": "planned" }
+  ],
+  "future": [
+    "溫度歷史圖表完整化與 CSV 匯出",
+    "定時排程與場景模式",
+    "多使用者權限管理",
+    "Railway 正式環境監控告警"
+  ]
+}
